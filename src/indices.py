@@ -51,5 +51,5 @@ print(np.round(ndwi(green=green, nir=nir), 2))
 print("NDSI:")
 print(np.round(ndsi(green=green, swir=swir), 2))
 print("NDMI:")
-print(np.round(ndmi(nir=nir, swir=swir), 2))
+print(np.round(ndmi(nir=nir, swir=swir), 2)) 
 
