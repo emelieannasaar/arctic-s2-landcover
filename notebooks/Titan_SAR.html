@@ -7802,25 +7802,20 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Channel-networks-in-Titan's-north-polar-region">Channel networks in Titan's north polar region<a class="anchor-link" href="#Channel-networks-in-Titan's-north-polar-region">¶</a></h1><p>Python analysis of Cassini SAR data and channel network - Titan's northern polar regions:</p>
-<p>I combined the Cassini SAR north polar mosaic with a published global map of channel network to quantify rivers north of 60°N in relation to the Polar Methane lakes, such as Kraken Mare.</p>
-<p>Data products used were Cassini SAR north polar mosaic (175.6 m/pixel, polar stereographic); a global fluvial channel map of Titan (Miller et al., 2021), with mapping certainty per segment.</p>
-<ul>
-<li><p>I selected the channels north of 60°N, and reprojected them from equirectangular to the SAR's polar stereographic projection, downsampled SAR data for preview, masked the no-data pixels, and mapped the channels by certainty from the original .shp file.</p>
-</li>
-<li><p>Lastly, I calculated channel lengths by level of certainty in the radar-covered area, as well as the drainage density.</p>
-</li>
-</ul>
+<h1 id="Channel-networks-in-Titan's-north-polar-region">Channel networks in Titan's north polar region<a class="anchor-link" href="#Channel-networks-in-Titan's-north-polar-region">¶</a></h1><p>I combined radar data covering the north pole of Titan (from the Cassini mission) with a published global map of channel network to quantify the properties of rivers north of 60°N. I was curious of their spatial relationship to the large methane lakes, such as Kraken Mare. Data products used were Cassini SAR north polar mosaic (175.6 m/pixel) and a global fluvial channel map of Titan (Miller et al., 2021), with mapping certainty per segment.</p>
+<p>This project was created while I was trying to learn more in-depth Python analysis. Coming from GIS and working with maps there, I knew what can be calculated for geomorpometric analyses. For the radians calculations, I needed some guidance from an AI assistant (Claude, Opus 5.5) for some sections of the code. I practiced to select the channels north of 60°N, reprojected them from equirectangular to the SAR's polar stereographic projection, downsampled SAR data for preview, learned how to mask no-data pixels in Python, and visualized the channels by certainty from the original .shp file.</p>
+<p>Lastly, I tried to calculate channel lengths by the level of certainty in the radar-covered area, as well as the drainage density.</p>
 <p>I could observe:</p>
 <ul>
 <li>1,447 channel segments</li>
-<li>Radar coverage north of 60°N: about 84%</li>
-<li>Drainage density is about 0.004 km/km² (all channels) and about 0.002 km/km² (medium + high) This is a low value, probably due to the resolution. Only large channels are resolved at 175 m/pixel</li>
-<li>Channels are concentrated between about 70°N and 80°N, around the large northen polar seas</li>
-<li>117 segments have an undocumented certainty value (3), which isn't defined in the dataset documentation. I tried to check the publications but I can't find what category "3" was supposed to mean</li>
+<li>The radar coverage north of 60°N is about 84%</li>
+<li>Drainage density is about 0.004 km/km² (all channels) and about 0.002 km/km² (medium + high)
+The resolution prevents the inclusion of small channels, since only large channels are resolved at 175 m/pixel</li>
+<li>Channels are concentrated between about 70°N and 80°N, around the large lakes</li>
+<li>117 segments have an undocumented certainty value (3), which isn't defined in the dataset documentation. I tried to check the publications but I can't find what category "3" was supposed to mean?</li>
 </ul>
-<p><strong>All the .cub file formats were re-projected using GDAL and OSGeo4W and I checked the data in QGIS before going into code, since I want to attempt to map my own interpretation of the radar data.</strong></p>
-<p>Data sources Titan map products:</p>
+<p><strong>All the .cub file formats were re-projected using GDAL and OSGeo4W and I checked the data in QGIS before going into code, since I want to attempt to map my own interpretation of the radar data!</strong></p>
+<p>Data sources for the Titan map products:</p>
 <p>Birch, S.P.D., et al. (2017). Geomorphologic mapping of Titan's polar terrains: Constraining surface processes and landscape evolution. Icarus, 282, 214–236. doi:10.1016/j.icarus.2016.08.003</p>
 <p>Miller, J.W., et al. (2021). Fluvial Features on Titan and Earth: Lessons from Planform Images in Low-resolution SAR. Planetary Science Journal, 2, 142. doi:10.3847/PSJ/ac0245</p>
 <p>Data website source: <a href="https://hayesresearchgroup.com/data-products/">https://hayesresearchgroup.com/data-products/</a></p>
@@ -7832,7 +7827,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [121]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [139]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rasterio</span> 
@@ -7849,7 +7844,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [122]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [140]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sar_path</span> <span class="o">=</span> <span class="sa">R</span><span class="s2">"C:\Users\emeli\Documents\projects\arctic-s2-landcover\data\Titan\Cassini_Titan_SAR_Mosaic_Polar_N.tif"</span>
@@ -7863,7 +7858,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [123]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [141]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">sar_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span> 
@@ -7891,12 +7886,12 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [124]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [142]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">shp_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Users\emeli\Documents\projects\arctic-s2-landcover\data\Titan\titan_channels_miller\global_channels.shp"</span>
 
-<span class="n">channels</span> <span class="o">=</span> <span class="n">gdp</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">shp_path</span><span class="p">)</span>
+<span class="n">channels</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">shp_path</span><span class="p">)</span>
 <span class="nb">print</span> <span class="p">(</span><span class="n">channels</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7921,7 +7916,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [125]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [143]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">channels</span><span class="p">))</span>
@@ -7948,7 +7943,7 @@ a.anchor-link {
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[125]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[143]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8040,7 +8035,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [126]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [144]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">y60</span> <span class="o">=</span> <span class="mi">2575000</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
@@ -8071,7 +8066,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [127]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [145]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">sar_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
@@ -8105,7 +8100,7 @@ BoundingBox(left=-1623889.1062867, bottom=-1623713.5507076117, right=1623713.550
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [128]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [146]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">polar_channels_north</span> <span class="o">=</span> <span class="n">channel_north</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">titan_north_crs</span><span class="p">)</span>
@@ -8131,7 +8126,7 @@ BoundingBox(left=-1623889.1062867, bottom=-1623713.5507076117, right=1623713.550
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[128]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[146]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>np.int64(0)</pre>
 </div>
@@ -8143,7 +8138,7 @@ BoundingBox(left=-1623889.1062867, bottom=-1623713.5507076117, right=1623713.550
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [129]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [147]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">with</span> <span class="n">rasterio</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">sar_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
@@ -8182,7 +8177,7 @@ BoundingBox(left=-1623889.1062867, bottom=-1623713.5507076117, right=1623713.550
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [130]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [148]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">sar_preview</span><span class="p">[</span><span class="n">sar_preview</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e38</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
@@ -8212,7 +8207,7 @@ BoundingBox(left=-1623889.1062867, bottom=-1623713.5507076117, right=1623713.550
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [131]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [149]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">polar_channels_north</span><span class="p">[</span><span class="s2">"Certainty"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
@@ -8245,7 +8240,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [132]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [150]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">polar_channels_north</span><span class="p">[</span><span class="s2">"length_km"</span><span class="p">]</span> <span class="o">=</span> <span class="n">polar_channels_north</span><span class="o">.</span><span class="n">length</span> <span class="o">/</span> <span class="mi">1000</span> 
@@ -8268,7 +8263,7 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[132]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[150]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>Certainty
 0    6442.839695
@@ -8285,7 +8280,7 @@ Name: length_km, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [133]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [151]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">r60</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">2575000</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
@@ -8313,7 +8308,7 @@ Name: length_km, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [134]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [152]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cordinates_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">titan_north_bounds</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">titan_north_bounds</span><span class="o">.</span><span class="n">right</span><span class="p">,</span><span class="n">sar_preview</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -8344,7 +8339,7 @@ Name: length_km, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [135]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [153]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">pixels_inside</span> <span class="o">=</span> <span class="p">(</span><span class="n">dist</span> <span class="o">&lt;</span> <span class="n">r60</span> <span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">sar_preview</span><span class="p">))</span>
@@ -8373,7 +8368,7 @@ Name: length_km, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [136]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [154]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">pixel_size</span> <span class="o">=</span> <span class="p">((</span><span class="n">titan_north_bounds</span><span class="o">.</span><span class="n">right</span> <span class="o">-</span> <span class="n">titan_north_bounds</span><span class="o">.</span><span class="n">left</span> <span class="p">)</span><span class="o">/</span> <span class="n">sar_preview</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
@@ -8408,7 +8403,7 @@ Name: length_km, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [137]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [155]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">polar_channels_north</span><span class="p">[</span><span class="s2">"Certainty level"</span><span class="p">]</span> <span class="o">=</span> <span class="n">polar_channels_north</span><span class="p">[</span><span class="s2">"Certainty"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"Low"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"Medium"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"High"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"Undocumented"</span><span class="p">,})</span>
@@ -8448,7 +8443,7 @@ Name: count, Length: 1447, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [138]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [156]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
